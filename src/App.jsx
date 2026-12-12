@@ -6,7 +6,7 @@ import HomePage from "./pages/HomePage";
 import WeatherLayout from "./pages/WeatherLayout";
 import { SaveMyPreferit } from "./myFunction/SaveMyPreferit";
 import { Container } from "react-bootstrap";
-import MyError404 from "./components/fixedComponent/MyError404"
+import MyErrorUrl from "./components/fixedComponent/MyErrorUrl"
 function App() {
   const navigate = useNavigate();
   const [selectedCity, setSelectedCity] = useState("");
@@ -79,7 +79,7 @@ function App() {
            <Route
               path="*"
               element={
-                <MyError404 />
+                <MyErrorUrl />
               }
             />
         </Routes>

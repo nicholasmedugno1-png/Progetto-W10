@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { FaExclamationTriangle } from "react-icons/fa";
 
-function MyError404() {
+function MyErrorSearch({ cityName }) {
   return (
     <div
       className="d-flex justify-content-center align-items-center py-5"
@@ -13,7 +13,14 @@ function MyError404() {
         </div>
         <h2 className="fw-bold mb-2">Città non trovata</h2>
         <p className="text-light opacity-75 mb-4">
-          Non esistono città con il nome scelto
+          {cityName ? (
+            <>
+              Non esistono città con il nome{" "}
+              <strong className="text-white">"{cityName}"</strong>.
+            </>
+          ) : (
+            "Non esistono città con il nome scelto."
+          )}
         </p>
         <Link to="/" className="btn btn-danger px-4 py-2 fw-semibold">
           Torna alla Home
@@ -23,4 +30,4 @@ function MyError404() {
   );
 }
 
-export default MyError404;
+export default MyErrorSearch;

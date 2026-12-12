@@ -5,7 +5,8 @@ import MyCard from "../components/MyCard";
 import { fetchWeather } from "../api/weatherApi";
 import FavoriteButton from "../components/FavoriteButton";
 import Grafic from "../components/Grafic";
-import MyError404 from "../components/fixedComponent/MyError404";
+import MyErrorSearch from "../components/fixedComponent/MyErrorSearch"
+import NextFiveDay from "../components/NextFiveDay";
 
 function WeatherSection({
   city,
@@ -18,6 +19,7 @@ function WeatherSection({
 
   const [weatherData, setWeatherData] = useState(null);
   const [popPercent, setPopPercent] = useState(null);
+  const [forecastList, setForecastList] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [notFound, setNotFound] = useState(false);
@@ -26,6 +28,7 @@ function WeatherSection({
     if (!activeCity) {
       setWeatherData(null);
       setPopPercent(null);
+      setForecastList([]);
       setError("");
       setNotFound(false);
       onWeatherChange?.(null, null);
@@ -45,6 +48,7 @@ function WeatherSection({
         );
 
         let nextPop = null;
+        let nextList = [];
         try {
           const forecast = await fetchWeather(
             `/forecast?q=${encodeURIComponent(activeCity)}`
@@ -53,19 +57,23 @@ function WeatherSection({
           if (firstPop !== undefined && firstPop !== null) {
             nextPop = firstPop * 100;
           }
+          nextList = forecast.list || [];
         } catch {
           nextPop = null;
+          nextList = [];
         }
 
         if (!ignore) {
           setWeatherData(current);
           setPopPercent(nextPop);
+          setForecastList(nextList);
           onWeatherChange?.(current, nextPop);
         }
       } catch (err) {
         if (!ignore) {
           setWeatherData(null);
           setPopPercent(null);
+          setForecastList([]);
           onWeatherChange?.(null, null);
 
           if (err?.message?.toLowerCase().includes("city not found")) {
@@ -99,13 +107,13 @@ function WeatherSection({
   if (loading) {
     return (
       <Container className="my-5 text-center">
-        <Spinner animation="border" variant="primary" />
+        <Spinner animation="border" variant="light" />
       </Container>
     );
   }
 
   if (notFound) {
-    return <MyError404 />;
+    return <MyErrorSearch cityName={activeCity} />;
   }
 
   if (error) {
@@ -141,6 +149,8 @@ function WeatherSection({
       </div>
 
       <MyCard weatherData={weatherData} rainProbability={popPercent} />
+
+      <NextFiveDay forecastList={forecastList} />
 
       {weatherData.coord && (
         <Grafic

@@ -143,7 +143,7 @@ function HomePage({ favorites, onToggleFavorite, onSelectCity }) {
 
       {isLoadingCurrentTab && (
         <div className="text-center py-5">
-          <Spinner animation="border" variant="primary" />
+          <Spinner animation="border" variant="light" />
         </div>
       )}
 
