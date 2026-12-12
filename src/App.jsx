@@ -30,7 +30,7 @@ function App() {
     [navigate]
   );
 
-  const handleWeatherChange = useCallback((nextWeather, nextPop) => {
+  const handleWeatherChange = useCallback((nextWeather, nextPop) => {  //Passata a WeatherLayout
     setWeatherData(nextWeather);
     setPopPercent(nextPop);
   }, []);

@@ -3,14 +3,14 @@ import { Form, Button, InputGroup } from "react-bootstrap";
 import { FaSearch } from "react-icons/fa";
 
 function SearchBar({ onSearch }) {
-  const [city, setCity] = useState("");
+  const [inputUser, setInputUser] = useState("");
+  const inputUserTrim = inputUser.trim();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const cleanedCity = city.trim();
-    if (!cleanedCity) return;
-    onSearch?.(cleanedCity);
-    setCity("");
+    if (!inputUserTrim) return;
+    onSearch?.(inputUserTrim);
+    setInputUser("");
   };
 
   return (
@@ -20,11 +20,11 @@ function SearchBar({ onSearch }) {
         className="MySearch"
           type="search"
           placeholder="Cerca una città"
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
+          value={inputUser}
+          onChange={(e) => setInputUser(e.target.value)}
           aria-label="Cerca una città"
         />
-        <Button type="submit" className="btnSearch" disabled={!city.trim()}>
+        <Button type="submit" className="btnSearch" disabled={!inputUserTrim}>
           <FaSearch />
         </Button>
       </InputGroup>

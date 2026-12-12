@@ -14,9 +14,7 @@ function MyNav({
     <Navbar expand="md" data-bs-theme={theme} className="p-0">
       <Navbar.Toggle
         aria-controls="main-weather-nav"
-        className={`myToggle ${
-          isDark ? "text-light border-light" : "text-dark border-dark"
-        }`}
+        className="myToggle"
       >
         <FaBars size={18} />
       </Navbar.Toggle>
@@ -33,7 +31,7 @@ function MyNav({
             title={
               <span className="text-light">
                 Preferiti{" "}
-                <Badge pill className="fav-badge ms-1">
+                <Badge pill className="py-1 ms-1">
                   {favorites.length}
                 </Badge>
               </span>
@@ -61,7 +59,7 @@ function MyNav({
             title={isDark ? "Tema chiaro" : "Tema scuro"}
             className="d-inline-flex align-items-center justify-content-center w-auto align-self-start align-self-md-center"
           >
-            {isDark ? <FaSun size={16} /> : <FaMoon size={16} />}
+            {isDark ? <FaSun size={16} /> : <FaMoon size={16} className="text-light" />}
           </Button>
         </Nav>
       </Navbar.Collapse>

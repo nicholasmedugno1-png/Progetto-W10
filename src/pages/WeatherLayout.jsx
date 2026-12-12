@@ -15,7 +15,7 @@ function WeatherLayout({
         <Col xs={{ span: 12, order: 2 }} lg={{ span: 8, order: 1 }}>
           <WeatherSection
             city={city}
-            onWeatherChange={onWeatherChange}
+            onWeatherChange={onWeatherChange} 
             favorites={favorites}
             onToggleFavorite={onToggleFavorite}
           />
