@@ -23,6 +23,10 @@ border: #FAF3E0;
   &::placeholder{
     color: #212529;
   }
+  &::-webkit-search-cancel-button {
+  cursor: pointer;
+  filter: invert(27%) sepia(91%) saturate(2466%) hue-rotate(334deg) brightness(92%) contrast(92%);
+}
 }
 
 .btnSearch {
@@ -39,6 +43,8 @@ border: #FAF3E0;
   opacity: 0.85 !important;
   cursor: not-allowed;
 }
+
+
 
 /* badge preferiti */
 .badge {
@@ -72,3 +78,4 @@ border: #FAF3E0;
   letter-spacing: -0.03em;
   line-height: 1;
 }
+

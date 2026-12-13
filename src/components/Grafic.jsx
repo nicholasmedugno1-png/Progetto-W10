@@ -113,7 +113,7 @@ function Grafic({ cityName, lat, lon, pastDays = 3 }) {
 
         {loading && (
           <div className="py-4 text-center">
-            <Spinner animation="border" variant="info" size="sm" />
+            <Spinner animation="border" variant="light" size="sm" />
           </div>
         )}
 
