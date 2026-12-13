@@ -47,6 +47,7 @@ function NextFiveDay({ forecastList = [] }) {
       <Row xs={2} sm={3} md={5} className="g-3">
         {days.map((day) => {
           const mainCondition = day.weather?.[0]?.main;
+          const weatherId = day.weather?.[0]?.id;
           const icon = day.weather?.[0]?.icon;
           const description = day.weather?.[0]?.description || "";
           const temp =
@@ -54,7 +55,7 @@ function NextFiveDay({ forecastList = [] }) {
           const pop =
             day.pop !== undefined ? `${Math.round(day.pop * 100)}%` : null;
 
-          const bgImage = MyBackgrounds(mainCondition);
+          const bgImage = MyBackgrounds(mainCondition, weatherId);
 
           return (
             <Col key={day.dt}>

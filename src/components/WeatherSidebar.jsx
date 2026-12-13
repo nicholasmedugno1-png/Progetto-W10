@@ -23,6 +23,7 @@ function WeatherSidebar({ weatherData }) {
     if (!weatherData) return null;
 
     const mainCondition = weatherData.weather?.[0]?.main;
+    const weatherId = weatherData.weather?.[0]?.id;
     const description = weatherData.weather?.[0]?.description;
     const iconCode = weatherData.weather?.[0]?.icon;
     const cityName = weatherData.name;
@@ -39,7 +40,7 @@ function WeatherSidebar({ weatherData }) {
     const sunrise = formatTime(weatherData.sys?.sunrise);
     const sunset = formatTime(weatherData.sys?.sunset);
 
-    const bgImage = MyBackgrounds(mainCondition);
+    const bgImage = MyBackgrounds(mainCondition, weatherId);
 
     return (
         <aside className="h-100">
